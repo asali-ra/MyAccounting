@@ -32,15 +32,15 @@
             this.btnSelectpc = new System.Windows.Forms.Button();
             this.pcCustomer = new System.Windows.Forms.PictureBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.txtAddress = new System.Windows.Forms.TextBox();
+            this.txtMail = new System.Windows.Forms.TextBox();
+            this.txtMobile = new System.Windows.Forms.TextBox();
             this.btnAddorEdit = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtMobile = new System.Windows.Forms.TextBox();
-            this.txtMail = new System.Windows.Forms.TextBox();
-            this.txtAddress = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcCustomer)).BeginInit();
             this.groupBox2.SuspendLayout();
@@ -66,7 +66,7 @@
             this.btnSelectpc.TabIndex = 9;
             this.btnSelectpc.Text = "انتخاب عکس";
             this.btnSelectpc.UseVisualStyleBackColor = true;
-            //this.btnSelectpc.Click += new System.EventHandler(this.btnSelectpc_Click);
+            this.btnSelectpc.Click += new System.EventHandler(this.btnSelectpc_Click_1);
             // 
             // pcCustomer
             // 
@@ -97,6 +97,30 @@
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
             // 
+            // txtAddress
+            // 
+            this.txtAddress.Location = new System.Drawing.Point(36, 222);
+            this.txtAddress.Margin = new System.Windows.Forms.Padding(2);
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.Size = new System.Drawing.Size(200, 20);
+            this.txtAddress.TabIndex = 11;
+            // 
+            // txtMail
+            // 
+            this.txtMail.Location = new System.Drawing.Point(36, 168);
+            this.txtMail.Margin = new System.Windows.Forms.Padding(2);
+            this.txtMail.Name = "txtMail";
+            this.txtMail.Size = new System.Drawing.Size(200, 20);
+            this.txtMail.TabIndex = 10;
+            // 
+            // txtMobile
+            // 
+            this.txtMobile.Location = new System.Drawing.Point(36, 101);
+            this.txtMobile.Margin = new System.Windows.Forms.Padding(2);
+            this.txtMobile.Name = "txtMobile";
+            this.txtMobile.Size = new System.Drawing.Size(200, 20);
+            this.txtMobile.TabIndex = 9;
+            // 
             // btnAddorEdit
             // 
             this.btnAddorEdit.Location = new System.Drawing.Point(161, 263);
@@ -105,7 +129,7 @@
             this.btnAddorEdit.TabIndex = 8;
             this.btnAddorEdit.Text = "ثبت";
             this.btnAddorEdit.UseVisualStyleBackColor = true;
-//            this.btnAddorEdit.Click += new System.EventHandler(this.btnAddorEdit_Click);
+            this.btnAddorEdit.Click += new System.EventHandler(this.btnAddorEdit_Click_1);
             // 
             // label4
             // 
@@ -162,30 +186,6 @@
             this.label1.Size = new System.Drawing.Size(98, 17);
             this.label1.TabIndex = 0;
             this.label1.Text = "نام و نام خانوادگی :";
-            // 
-            // txtMobile
-            // 
-            this.txtMobile.Location = new System.Drawing.Point(36, 101);
-            this.txtMobile.Margin = new System.Windows.Forms.Padding(2);
-            this.txtMobile.Name = "txtMobile";
-            this.txtMobile.Size = new System.Drawing.Size(200, 20);
-            this.txtMobile.TabIndex = 9;
-            // 
-            // txtMail
-            // 
-            this.txtMail.Location = new System.Drawing.Point(36, 168);
-            this.txtMail.Margin = new System.Windows.Forms.Padding(2);
-            this.txtMail.Name = "txtMail";
-            this.txtMail.Size = new System.Drawing.Size(200, 20);
-            this.txtMail.TabIndex = 10;
-            // 
-            // txtAddress
-            // 
-            this.txtAddress.Location = new System.Drawing.Point(36, 222);
-            this.txtAddress.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAddress.Name = "txtAddress";
-            this.txtAddress.Size = new System.Drawing.Size(200, 20);
-            this.txtAddress.TabIndex = 11;
             // 
             // ContactInfo3
             // 

@@ -1,8 +1,8 @@
 ﻿using Accounting.DataLayer;
 using Accounting.DataLayer.Context;
 using System;
-using System.Windows.Forms;
 using System.IO;
+using System.Windows.Forms;
 
 namespace Accounting
 {
@@ -13,7 +13,6 @@ namespace Accounting
         {
             InitializeComponent();
         }
-
         private void ContactInfo3_Load(object sender, EventArgs e)
         {
             using (UnitOfWork db = new UnitOfWork())
@@ -27,17 +26,12 @@ namespace Accounting
                     txtMobile.Text = customer.Mobile;
                     txtAddress.Text = customer.Address;
                     txtMail.Text = customer.Email;
-                    pcCustomer.ImageLocation = Application.StartupPath + "/Images/" + customer.Image;
+                    pcCustomer.ImageLocation =  customer.Image;
                 }
             }
         }
 
-        private void txtAddress_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        public void btnSelectpc_Click(object sender, EventArgs e)
+        public void btnSelectpc_Click_1(object sender, EventArgs e)
         {
             OpenFileDialog openFile = new OpenFileDialog();
             if (openFile.ShowDialog() == DialogResult.OK)
@@ -46,7 +40,7 @@ namespace Accounting
             }
         }
 
-        private void btnAddorEdit_Click(object sender, EventArgs e)
+        private void btnAddorEdit_Click_1(object sender, EventArgs e)
         {
             using (UnitOfWork db = new UnitOfWork())
             {
@@ -78,9 +72,8 @@ namespace Accounting
                 }
                 DialogResult = DialogResult.OK;
                 db.save();
+
             }
-
-
         }
     }
 }

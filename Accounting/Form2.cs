@@ -79,7 +79,6 @@ namespace Accounting
         private void btnAdd_Click(object sender, EventArgs e)
         {
             ContactInfo3 contactInfo = new ContactInfo3();
-            contactInfo.ShowDialog();
             if (contactInfo.ShowDialog() == DialogResult.OK)
             {
                 BindGrid();
@@ -106,9 +105,10 @@ namespace Accounting
             {
                 int CustomerId = int.Parse(dgCustomer.CurrentRow.Cells[0].Value.ToString());
                 ContactInfo3 contractInfo = new ContactInfo3();
-                contractInfo.CustomerId = CustomerId;
+                contractInfo.customerId = CustomerId;
+                contractInfo.ShowDialog();
 
-                if (contractInfo.ShowDialog == DialogResult.Ok)
+                if (DialogResult==DialogResult.OK)
                 {
                     BindGrid();
                 }
