@@ -10,42 +10,40 @@ namespace Accounting.DataLayer.Service
         //برای مثال :
 
         private Accounting_DBEntities _db;
-        private DbSet<TEntity> _dbSet;
+        private DbSet<TEntity>_dbSet;
 
         public GenericRepository(Accounting_DBEntities db)
         {
             _db = db;
             _dbSet = _db.Set<TEntity>();
         }
-
-        // Insert
         public virtual void Insert(TEntity entity)
         {
             _dbSet.Add(entity);
-
         }
-
-        //Get By ID
-        public virtual TEntity GetByID(object id)
+        public virtual TEntity GetByID(object ID)
         {
-            return _dbSet.Find(id);
+            return _dbSet.Find(ID);
         }
-        //Update
         public virtual void Update(TEntity entity)
         {
             _dbSet.Attach(entity);
             _db.Entry(entity).State = EntityState.Modified;
-        }
 
-        //Delete
-        public virtual void Delete(TEntity entity)
+        }
+        public virtual void Delete (TEntity entity)
         {
-            if (_db.Entry(entity).State == EntityState.Deleted)
+            if (_db.Entry(entity).State == EntityState.Detached)
             {
                 _dbSet.Attach(entity);
             }
             _dbSet.Remove(entity);
+            
         }
-
+        public virtual void Delete (object ID)
+        {
+            var entity = GetByID(ID);
+            Delete(entity);
+        }
     }
 }

@@ -21,5 +21,10 @@ namespace Accounting.DataLayer
         }
     
         public virtual DbSet<Customers> Customers { get; set; }
+
+        internal object Entry(object entity)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
