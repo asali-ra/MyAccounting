@@ -1,5 +1,6 @@
 ﻿using System.Data.Entity;
 
+
 namespace Accounting.DataLayer.Service
 {
     public class GenericRepository<TEntity> where TEntity : class
@@ -44,6 +45,18 @@ namespace Accounting.DataLayer.Service
         {
             var entity = GetByID(ID);
             Delete(entity);
+        }
+        public virtual IEnumberable<TEntity> Get(Exception<Fun<TEntity, bool>Where=null>)
+        {
+            IQueryable<TEntity> query = _dbSet;
+            if (Where != null)
+            {
+                query = query.Where(where);
+            }
+            return query.ToList();
+        }
+        {
+
         }
     }
 }
