@@ -1,5 +1,9 @@
-﻿using System.Data.Entity;
-
+﻿using System;
+using System.Data.Entity;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Data.Entity;
 
 namespace Accounting.DataLayer.Service
 {
@@ -46,13 +50,15 @@ namespace Accounting.DataLayer.Service
             var entity = GetByID(ID);
             Delete(entity);
         }
-        public virtual IEnumberable<TEntity> Get(Exception<Fun<TEntity, bool>Where=null>)
+        public virtual IEnumerable<TEntity> Get(Expression<Func<TEntity, bool>> where = null)
         {
             IQueryable<TEntity> query = _dbSet;
-            if (Where != null)
+
+            if (where != null)
             {
                 query = query.Where(where);
             }
+
             return query.ToList();
         }
         {
